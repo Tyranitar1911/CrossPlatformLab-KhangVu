@@ -1,0 +1,44 @@
+name: Multi-OS Testing - [Khang Vu]
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start message
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS info
+        run: uname -a
+
+      - name: Create test file
+        run: echo "Ubuntu test by [YourName]" > test-ubuntu.txt
+
+      - name: Display file contents
+        run: cat test-ubuntu.txt
+
+      - name: Done message
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Start message
+        run: echo "Testing on Windows..."
+
+      - name: Display OS info
+        run: systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
+
+      - name: Create test file
+        run: echo "Windows test by [YourName]" > test-windows.txt
+
+      - name: Display file contents
+        run: type test-windows.txt
+
+      - name: Done message
+        run: echo "Windows tests completed"
